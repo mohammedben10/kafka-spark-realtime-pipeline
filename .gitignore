@@ -1,4 +1,38 @@
+# Virtual environments
 .venv/
+venv/
+env/
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+
+# Secrets
 .env
+.env.*
+!.env.example
+
+# Generated data & Spark output
+data/sales.csv
+data/out/
+data/raw/
+data/_checkpoints/
+*.parquet
+*.crc
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Model weights / checkpoints
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

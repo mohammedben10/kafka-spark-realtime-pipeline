@@ -1,0 +1,5 @@
+# Kafka client
+confluent-kafka>=2.4.0,<3.0.0
+
+# Spark (local mode or spark-submit). Not required by the producer/consumer image.
+pyspark>=3.5.0,<4.0.0
