@@ -179,6 +179,9 @@ docker compose --profile batch --profile streaming down -v
 - **Dual listeners** (`INTERNAL://kafka:29092`, `EXTERNAL://localhost:9092`) are required so
   containers and host clients both resolve a reachable broker address.
 - **`spark.sql.shuffle.partitions=4`** — the default 200 is pathological for tiny datasets.
+- **Writable Ivy cache** — the `apache/spark` image has no writable home directory by default,
+  so Compose sets `HOME=/tmp` and `spark.jars.ivy=/tmp/.ivy2`; without this, `--packages`
+  fails while writing the resolved dependency descriptor.
 - The batch job filters `sale_amount > 100` to demonstrate predicate pushdown in `explain()`.
 
 ---

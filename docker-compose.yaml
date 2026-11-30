@@ -109,10 +109,16 @@ services:
       - ./:/opt/app
     environment:
       PYTHONPATH: /opt/app
+      # The Spark image runs as uid 185 and has no writable home directory by
+      # default. Ivy (--packages) needs one, otherwise dependency resolution
+      # fails with "FileNotFoundException: /home/spark/.ivy2/cache/...".
+      HOME: /tmp
     command:
       - /opt/spark/bin/spark-submit
       - --master
       - spark://spark-master:7077
+      - --conf
+      - spark.jars.ivy=/tmp/.ivy2
       - --packages
       - org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3
       - /opt/app/spark_streaming.py
